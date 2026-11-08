@@ -52,8 +52,24 @@ pip install -r requirements.txt
 ```
 
 # Dataset Preparation
-We use Cityscapes dataset for our experiments. Especially, we use the `leftImg8bit_sequence_trainvaltest` sequences. In order to extract segmentation maps we utilize [Segmenter](https://github.com/rstrudel/segmenter). In order to extract depth maps we utilize [DepthAnythingV2](https://github.com/DepthAnything/Depth-Anything-V2). You can skip downloading `leftImg8bit_sequence_trainvaltest` and preprocessing and simply download the precomputed segmentation maps from [here](https://drive.google.com/file/d/1PpXcFm_8gQP_g7H-hAR2-QRUmTH9jXlw/view?usp=sharing) and depth maps from [here](https://drive.google.com/file/d/1o-JyuA4l4vG4rEIF-gZTS2RyS3jRMf31/view?usp=sharing). Also, in order to evaluate futurist `gtFine` needs to be processed using cityscapesScripts. Alternatively, you can download the processed dataset from [here](https://drive.google.com/file/d/1kd8KzEf8S5jlMAIPMoxOqW2cbjSlCs4w/view?usp=sharing). The final structure of the dataset should be as follow.
+We use the Cityscapes dataset for our experiments, specifically the `leftImg8bit_sequence_trainvaltest` sequences. Segmentation maps are extracted with [Segmenter](https://github.com/rstrudel/segmenter) and depth maps with [DepthAnythingV2](https://github.com/DepthAnything/Depth-Anything-V2).
 
+You can skip downloading `leftImg8bit_sequence_trainvaltest` and the preprocessing, and download the precomputed inputs from Hugging Face instead:
+
+- Segmentation maps (ids): [Sta8is/cityscapes_segmenter_ids](https://huggingface.co/datasets/Sta8is/cityscapes_segmenter_ids)
+- Depth maps: [Sta8is/cityscapes_dav2_depth](https://huggingface.co/datasets/Sta8is/cityscapes_dav2_depth)
+
+```bash
+# Segmentation maps (ids, ~1.7 GB zip)
+huggingface-cli download Sta8is/cityscapes_segmenter_ids leftImg8bit_sequence_segmaps_ids.zip --repo-type dataset --local-dir /path/to/cityscapes
+unzip /path/to/cityscapes/leftImg8bit_sequence_segmaps_ids.zip -d /path/to/cityscapes
+
+# Depth maps (~9.6 GB zip)
+huggingface-cli download Sta8is/cityscapes_dav2_depth leftImg8bit_sequence_depthv2.zip --repo-type dataset --local-dir /path/to/cityscapes
+unzip /path/to/cityscapes/leftImg8bit_sequence_depthv2.zip -d /path/to/cityscapes
+```
+
+To evaluate FUTURIST, `gtFine` also needs to be processed with cityscapesScripts. Alternatively, you can download the processed version from [here](https://drive.google.com/file/d/1kd8KzEf8S5jlMAIPMoxOqW2cbjSlCs4w/view?usp=sharing). The final structure of the dataset should be as follows:
 ```
 cityscapes
 │
